@@ -173,12 +173,47 @@
     
 
     // Rama "eliminar"
-    
+    function deleteSelected() {
+
+  if (selectedId === null) {
+    setStatus("Selecciona una tarea antes de eliminar.", "danger");
+    return;
+  }
+
+  tasks = tasks.filter(t => t.id !== selectedId);
+
+  setStatus("Tarea eliminada.", "ok");
+  selectedId = null;
+  render();
+}
+
     // Rama "editar"
-    function editSelected() {
-      
-      
+   function editSelected() {
+
+  if (selectedId === null) {
+    setStatus("Selecciona una tarea antes de editar.", "danger");
+    return;
+  }
+
+  const newText = readInputTrimmed();
+
+  if (newText === "") {
+    setStatus("Escribe el nuevo texto en el input.", "danger");
+    return;
+  }
+
+  tasks = tasks.map(t => {
+    if (t.id === selectedId) {
+      return { ...t, text: newText };
     }
+    return t;
+  });
+
+  setStatus("Tarea editada.", "ok");
+  clearInput();
+  render();
+}
+
 
     // =========================
     // Inicio
