@@ -171,7 +171,12 @@
 
     // Parte "Añadir tarea" (rama principal)
     
-
+function addTask() {
+  const text = readInputTrimmed();
+  if (text === "") {
+    setStatus("Escribe una tarea antes de añadir.", "danger");
+    return;
+  }
     // Rama "eliminar"
     function deleteSelected() {
 
@@ -189,9 +194,22 @@
 
     // Rama "editar"
     function editSelected() {
-      
-      
-    }
+  if (selectedId === null) {
+    setStatus("Selecciona una tarea antes de editar.", "danger");
+    return;
+  }
+  const newText = readInputTrimmed();
+  if (newText === "") {
+    setStatus("Escribe el nuevo texto.", "danger");
+    return;
+  }
+  tasks = tasks.map(t =>
+    t.id === selectedId ? { ...t, text: newText } : t
+  );
+  clearInput();
+  setStatus("Tarea editada.", "ok");
+  render();
+}
 
     // =========================
     // Inicio
