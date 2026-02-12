@@ -173,7 +173,20 @@
     
 
     // Rama "eliminar"
-    
+    function deleteSelected() {
+
+ 	 if (selectedId === null) {
+  	  setStatus("Selecciona una tarea antes de eliminar.", "danger");
+    	return;
+ 	 }
+
+  	tasks = tasks.filter(t => t.id !== selectedId);
+
+ 	 setStatus("Tarea eliminada.", "ok");
+ 	 selectedId = null;
+ 	 render();
+	}
+
     // Rama "editar"
     function editSelected() {
       
